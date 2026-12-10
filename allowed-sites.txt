@@ -1,0 +1,32 @@
+# Kid Mode – allowed web pages
+#
+# One entry per line:   URL   [optional bookmark label]
+# Lines starting with # are comments.
+#
+# How matching works (Chrome URL-filter rules):
+#   - The path is a PREFIX match:  https://www.bilibili.com/video/BV1WbCFzvERf
+#     also allows .../BV1WbCFzvERf?p=2 or ...?spm_id_from=xxx
+#   - Query keys you list must be present: https://www.youtube.com/watch?v=esKjnh0vBYk
+#     allows that one video (extra params like &t=30s are fine), but no other video.
+#   - A bare site (https://www.example.com) allows the WHOLE site.
+#
+# After editing this file, run  ./start-kid-mode.sh  again to apply.
+
+https://www.bilibili.com/video/BV1WbCFzvERf/   Piano lesson (Bilibili)
+https://www.bilibili.com/video/BV1C14y187FA/   Liyundi
+https://www.bilibili.com/video/BV1XW4y1g7ZH/   daniil trifonov
+https://www.bilibili.com/video/BV1tB4y1G7UK/   bruce liu
+https://www.bilibili.com/video/BV1Lb4y1X7ST/   zimerman
+https://www.bilibili.com/video/BV1YP41147Tk/   langlang
+https://www.bilibili.com/video/BV1a4rkYSE8f/   肖邦第二钢协Op.21管弦乐伴奏
+https://www.bilibili.com/video/BV1aS421X77B/   最容易被低估的钢琴协奏曲
+https://web.piano.orb.local
+https://mp3cut.net
+https://www.bilibili.com/video/BV1nGksz8Eqm
+
+# ---- Extra apps (optional) ----
+# Only Google Chrome runs in Kid Mode. To keep another app running too
+# (e.g. a VPN needed to reach YouTube), add a line like:
+app: /Applications/Astrill.app
+app: /System/Applications/Utilities/Terminal.app
+app: /Applications/OrbStack.app
