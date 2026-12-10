@@ -9,7 +9,8 @@
 #
 # What it does:
 #   1. Installs a Chrome policy: every URL is blocked except the ones in the list
-#      (plus: no incognito, no guest/new profiles, no DevTools, no extensions, no downloads).
+#      (plus: no incognito, no guest/new profiles, no DevTools, no downloads;
+#      already-installed extensions keep working).
 #   2. Installs a root LaunchDaemon that force-quits every app except Chrome, once a second.
 #      It survives logout/reboot and the kid cannot stop it without an admin password.
 #   3. Puts "Exit Kid Mode.app" in /Applications: it asks for the Mac password and
@@ -105,6 +106,7 @@ build_policy() {
   <array>
     <string>about:blank</string>
     <string>chrome://policy</string>
+    <string>chrome-extension://*</string>
 EOF
   for i in "${!URLS[@]}"; do
     printf '    <string>%s</string>\n' "$(xml "$(to_pattern "${URLS[$i]}")")"
@@ -116,7 +118,6 @@ EOF
   <key>BrowserAddPersonEnabled</key>    <false/>
   <key>DeveloperToolsAvailability</key> <integer>2</integer>
   <key>DownloadRestrictions</key>       <integer>3</integer>
-  <key>ExtensionInstallBlocklist</key>  <array><string>*</string></array>
   <key>BookmarkBarEnabled</key>         <true/>
   <key>ShowHomeButton</key>             <true/>
   <key>HomepageIsNewTabPage</key>       <false/>

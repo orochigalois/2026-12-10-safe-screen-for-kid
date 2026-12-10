@@ -30,8 +30,9 @@ To change the list while Kid Mode is on: turn it off, edit, then turn it on agai
 
 - **Websites:** a Chrome policy written to `/Library/Managed Preferences/com.google.Chrome.plist`:
   `URLBlocklist = *` plus `URLAllowlist` = your pages. It also turns off incognito, guest and
-  new profiles, DevTools, extensions and downloads, and adds your pages as startup tabs and
-  bookmarks.
+  new profiles, DevTools and downloads, and adds your pages as startup tabs and
+  bookmarks. Extensions you already installed keep working. New ones can't be
+  installed while Kid Mode is on, because the Chrome Web Store is blocked.
 - **Apps:** a root LaunchDaemon (`com.local.kid-mode.watcher`) checks once a second and
   force-quits any app that isn't Chrome (or `Exit Kid Mode`, or an `app:` line in the config).
   System parts (Finder, Dock, menu bar, password dialogs, input methods) are left alone.
